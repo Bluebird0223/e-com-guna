@@ -14,9 +14,12 @@ export const Shop: React.FC = () => {
 
     return (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24">
-            <div className="flex items-center justify-between mb-8">
-                <h1 className="text-4xl font-bold text-gray-900 tracking-tight">Collection</h1>
-                <span className="text-gray-500">{products.length} Items</span>
+            <div className="flex items-center justify-center mb-8 text-center">
+                <h1
+                    className="text-6xl font-extrabold tracking-tight bg-gradient-to-r from-pink-200 via-purple-200 to-blue-200 bg-clip-text text-transparent animate-gradient-x pb-2 cursor-pointer transition-all duration-500 ease-in-out transform hover:scale-102 font-outfit"
+                >
+                    Guna
+                </h1>
             </div>
             <BentoGrid products={products} />
         </div>

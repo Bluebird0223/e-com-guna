@@ -14,7 +14,7 @@ export const FloatingNav: React.FC = () => {
 
     return (
         <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50">
-            <nav className="bg-white/80 backdrop-blur-lg border border-white/20 shadow-lg rounded-full px-6 py-3 flex items-center space-x-8 transition-all duration-300 hover:shadow-xl hover:scale-105">
+            <nav className="bg-gradient-to-r from-pink-200 via-purple-200 to-blue-200 animate-gradient-x backdrop-blur-lg border border-white/20 shadow-lg rounded-full px-6 py-3 flex items-center space-x-8 transition-all duration-300 hover:shadow-xl hover:scale-105">
                 <Link
                     to="/"
                     className={`p-2 rounded-full transition-colors duration-200 ${isActive('/') ? 'bg-black text-white' : 'text-gray-600 hover:bg-gray-100'
@@ -24,8 +24,8 @@ export const FloatingNav: React.FC = () => {
                 </Link>
 
                 <Link
-                    to="/"
-                    className={`p-2 rounded-full transition-colors duration-200 ${isActive('/shop') ? 'bg-black text-white' : 'text-gray-600 hover:bg-gray-100'
+                    to="/products"
+                    className={`p-2 rounded-full transition-colors duration-200 ${isActive('/products') ? 'bg-black text-white' : 'text-gray-600 hover:bg-gray-100'
                         }`}
                 >
                     <ShoppingBag size={24} />
