@@ -25,6 +25,9 @@ const ProductSchema = new Schema<Product & Document>({
     stock: { type: Number, required: true },
 });
 
+// Create text index for search functionality
+ProductSchema.index({ name: 'text', description: 'text', category: 'text' });
+
 export const ProductModel = mongoose.model<Product & Document>('Product', ProductSchema);
 
 // Order Schema
