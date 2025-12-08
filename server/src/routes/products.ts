@@ -3,8 +3,29 @@ import { ProductModel } from '../models';
 import { Product, UpdateProductInput } from '../types';
 import { generateId } from '../utils';
 import { upload } from '../middleware/upload';
+import { searchService } from '../services/search';
 
 const router = Router();
+
+// Search products
+router.get('/search', async (req: Request, res: Response) => {
+    try {
+        const { q, category, minPrice, maxPrice } = req.query;
+
+        const filters = {
+            query: q as string,
+            category: category as string,
+            minPrice: minPrice ? parseFloat(minPrice as string) : undefined,
+            maxPrice: maxPrice ? parseFloat(maxPrice as string) : undefined,
+        };
+
+        const products = await searchService.searchProducts(filters);
+        res.json(products);
+    } catch (error) {
+        console.error('Search error:', error);
+        res.status(500).json({ error: 'Failed to search products' });
+    }
+});
 
 // Get all products
 router.get('/', async (req: Request, res: Response) => {
